@@ -1,4 +1,25 @@
-# Logs
+# ─── Sensitive / secret files ────────────────────────────────────────────────
+# These MUST NOT be committed — API keys and credentials live here
+.env
+.env.local
+.env.*.local
+# Allow the template (no real secrets)
+!.env.example
+
+# Firebase service account JSON (if you ever download it)
+*-service-account*.json
+serviceAccount*.json
+firebase-adminsdk*.json
+
+# ─── Build outputs ────────────────────────────────────────────────────────────
+client/dist/
+server/dist/
+
+# ─── OS files ────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ─── Logs
 logs
 *.log
 npm-debug.log*

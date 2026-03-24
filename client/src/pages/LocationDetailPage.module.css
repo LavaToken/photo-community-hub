@@ -1,0 +1,16 @@
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.main { display: flex; flex-direction: column; gap: 3rem; }
+
+.centered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.error { color: #fca5a5; font-size: 0.9rem; }

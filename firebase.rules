@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─── Helpers ──────────────────────────────────────────────────────────────
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidString(field, maxLen) {
+      return field is string && field.size() > 0 && field.size() <= maxLen;
+    }
+
+    function hasRequiredLocationFields() {
+      let data = request.resource.data;
+      return isValidString(data.name, 100)
+          && data.coordinates is map
+          && data.coordinates.lat is number
+          && data.coordinates.lng is number
+          && data.genres is list
+          && data.genres.size() > 0;
+    }
+
+    // ─── Users ────────────────────────────────────────────────────────────────
+    // Users can read their own full profile; others can read only public fields.
+    // Only the account owner can write.
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid);
+      allow update: if isOwner(uid) && request.resource.data.uid == uid;
+      allow delete: if false; // accounts deleted via Admin SDK only
+    }
+
+    // ─── Locations ────────────────────────────────────────────────────────────
+    // Anyone can read locations (public community data).
+    // Only authenticated users can create; only the backend (via Admin SDK) updates aggregates.
+
+    match /locations/{locationId} {
+      allow read: if true;
+      allow create: if isSignedIn() && hasRequiredLocationFields();
+      allow update: if false; // updates done server-side via Admin SDK
+      allow delete: if false;
+
+      // ─── Reports (sub-collection) ─────────────────────────────────────────
+      match /reports/{reportId} {
+        allow read: if true;
+        allow create: if isSignedIn()
+                       && request.resource.data.authorId == request.auth.uid
+                       && isValidString(request.resource.data.text, 2000)
+                       && request.resource.data.rating is int
+                       && request.resource.data.rating >= 1
+                       && request.resource.data.rating <= 5;
+        allow update: if isOwner(resource.data.authorId);
+        allow delete: if isOwner(resource.data.authorId);
+      }
+    }
+
+    // ─── Photos ───────────────────────────────────────────────────────────────
+    // Public reads; authenticated writes; only owner can delete.
+
+    match /photos/{photoId} {
+      allow read: if true;
+      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+      allow update: if isOwner(resource.data.authorId);
+      allow delete: if isOwner(resource.data.authorId);
+    }
+  }
+}

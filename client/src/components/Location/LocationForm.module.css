@@ -1,0 +1,148 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  color: white;
+  padding: 1.5rem;
+  background: rgba(15,15,30,0.95);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  max-width: 560px;
+  width: 100%;
+}
+
+.title { margin: 0; font-size: 1.25rem; font-weight: 800; }
+
+.error {
+  padding: 0.75rem 1rem;
+  background: rgba(239,68,68,0.15);
+  border: 1px solid rgba(239,68,68,0.3);
+  border-radius: 8px;
+  color: #fca5a5;
+  font-size: 0.875rem;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.input,
+.textarea {
+  padding: 0.625rem 0.875rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  color: white;
+  font-size: 0.9rem;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.15s;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: #f59e0b;
+}
+
+.pickBtn {
+  padding: 0.5rem 1rem;
+  border: 1.5px dashed rgba(245,158,11,0.5);
+  background: transparent;
+  color: #f59e0b;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.pickBtn:hover,
+.picking { background: rgba(245,158,11,0.1); border-style: solid; }
+
+.coordDisplay {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.45);
+  font-family: monospace;
+}
+
+.genreGrid { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.genreChip {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: transparent;
+  color: rgba(255,255,255,0.65);
+  font-size: 0.78rem;
+  cursor: pointer;
+  text-transform: capitalize;
+  transition: all 0.15s;
+}
+
+.selectedChip {
+  background: #f59e0b;
+  color: #0f0f1e;
+  border-color: #f59e0b;
+  font-weight: 700;
+}
+
+.tagRow { display: flex; gap: 0.5rem; }
+
+.addTagBtn {
+  padding: 0.625rem 1rem;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  color: white;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tagList { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.55);
+  background: rgba(255,255,255,0.06);
+  border-radius: 999px;
+  padding: 0.15rem 0.5rem;
+}
+
+.tag button {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0;
+}
+
+.actions { display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 0.5rem; }
+
+.cancelBtn,
+.submitBtn {
+  padding: 0.625rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.15s;
+}
+
+.cancelBtn { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); }
+.submitBtn { background: #f59e0b; color: #0f0f1e; }
+.submitBtn:disabled { opacity: 0.5; cursor: not-allowed; }

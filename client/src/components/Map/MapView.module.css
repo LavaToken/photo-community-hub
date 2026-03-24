@@ -1,0 +1,17 @@
+.mapWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+}
+
+/* Dark-mode-friendly tile filter */
+.map .leaflet-tile-pane {
+  filter: brightness(0.9) contrast(1.05) saturate(0.85);
+}

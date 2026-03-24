@@ -1,0 +1,33 @@
+.section { color: white; }
+
+.title { font-size: 1.1rem; font-weight: 700; margin: 0 0 1.25rem; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.empty {
+  text-align: center;
+  color: rgba(255,255,255,0.4);
+  padding: 3rem 1rem;
+  font-size: 0.9rem;
+}
+
+.spinnerWrap { display: flex; justify-content: center; padding: 2rem 0; }
+
+.loadMore {
+  display: block;
+  margin: 1.5rem auto 0;
+  padding: 0.625rem 2rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.loadMore:hover { border-color: #f59e0b; color: #f59e0b; }
